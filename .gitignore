@@ -1,7 +1,6 @@
 build/
-*.xcodeproj
-Info.plist
 Payload/
 *.ipa
 build.log
+xcuserdata/
 .DS_Store

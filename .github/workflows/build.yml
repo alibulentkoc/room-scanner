@@ -10,16 +10,12 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Generate the Xcode project
-        run: |
-          brew install xcodegen
-          xcodegen generate
       - name: Compile
         run: |
           set -o pipefail
-          xcodebuild -project RoomScanner.xcodeproj -scheme RoomScanner \
-            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+          xcodebuild -project RoomScanner.xcodeproj -target RoomScanner \
+            -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" OBJROOT="$PWD/build/obj" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             build 2>&1 | tee build.log
       - name: Show compile errors
         if: failure()
@@ -29,7 +25,7 @@ jobs:
       - name: Package the IPA
         run: |
           mkdir Payload
-          cp -R build/Build/Products/Release-iphoneos/RoomScanner.app Payload/
+          cp -R build/Release-iphoneos/RoomScanner.app Payload/
           zip -qry RoomScanner.ipa Payload
       - uses: actions/upload-artifact@v4
         with:

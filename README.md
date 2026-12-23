@@ -23,10 +23,4 @@ With a free Apple ID, install again every 7 days. Install over the old app to ke
 
 ## Build with a Mac
 
-```
-brew install xcodegen
-xcodegen generate
-open RoomScanner.xcodeproj
-```
-
-Choose your team under Signing & Capabilities, then press Run.
+Open `RoomScanner.xcodeproj` in Xcode 16 or later. Choose your team under Signing & Capabilities, then press Run.
